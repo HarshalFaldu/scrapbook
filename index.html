@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Baccha 💖</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fef9fc;
+      margin: 0;
+      padding: 0;
+      color: #444;
+      overflow-x: hidden;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    /* DARK MODE */
+    body.dark {
+      background: #1a1a1a;
+      color: #e6e6e6;
+    }
+    body.dark .section {
+      background: #2c2c2c;
+      box-shadow: 0 8px 28px rgba(255,255,255,0.06);
+    }
+
+    /* Fade-in animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating hearts */
+    @keyframes floatHearts {
+      0% { transform: translateY(0) rotate(0); opacity: 0.4; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+    }
+    .floating-heart {
+      position: fixed;
+      bottom: -50px;
+      font-size: 2rem;
+      color: #ff88b8;
+      animation: floatHearts 6s linear infinite;
+      opacity: 0.8;
+      z-index: 0;
+    }
+
+    /* Watermark initials */
+    .watermark {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      font-size: 4rem;
+      opacity: 0.1;
+      font-weight: bold;
+      pointer-events: none;
+      user-select: none;
+      animation: fadeIn 2s ease;
+    }
+
+    .header {
+      text-align: center;
+      padding: 70px 20px;
+      background: linear-gradient(135deg, #ffe2f1, #ffd8fb);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .section {
+      max-width: 850px;
+      margin: 45px auto;
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 28px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+      position: relative;
+      animation: fadeIn 1.2s ease;
+    }
+
+    .cute-icon {
+      font-size: 2.8rem;
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      opacity: 0.15;
+    }
+
+    /* CLICK TO REVEAL */
+    .reveal-box {
+      background: #ffe6f3;
+      padding: 20px;
+      text-align: center;
+      border-radius: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-size: 1.2rem;
+      transition: 0.3s;
+    }
+    .reveal-box:hover { background: #ffd2eb; }
+    .reveal-text { display: none; margin-top: 15px; font-size: 1.2rem; animation: fadeIn .6s ease; text-align: center; }
+
+    /* PHOTO SLIDER */
+    .slider {
+      position: relative;
+      width: 100%;
+      height: 800px;
+      overflow: hidden;
+      border-radius: 20px;
+      margin-top: 20px;
+    }
+    .slides {
+      display: flex;
+      /* width: 400%; */
+      height: 100%;
+      transition: transform 0.6s ease-in-out;
+    }
+    .slides img {
+      width: 100%;
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+    /* @keyframes slide {
+      0% { transform: translateX(0); }
+      20% { transform: translateX(0); }
+      25% { transform: translateX(-100%); }
+      45% { transform: translateX(-100%); }
+      50% { transform: translateX(-200%); }
+      70% { transform: translateX(-200%); }
+      75% { transform: translateX(-300%); }
+      95% { transform: translateX(-300%); }
+      100% { transform: translateX(0); }
+    }
+      25% { transform: translateX(0); }
+      30% { transform: translateX(-100%); }
+      55% { transform: translateX(-100%); }
+      60% { transform: translateX(-200%); }
+      80% { transform: translateX(-200%); }
+      85% { transform: translateX(-300%); }
+      100% { transform: translateX(-300%); }
+    } */
+
+    /* MUSIC BUTTON */
+    .music-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #ff6fa5;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      z-index: 100;
+      transition: 0.3s;
+    }
+    .music-btn:hover { background: #ff4c8e; }
+
+    /* LIGHT/DARK TOGGLE */
+    .toggle-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #6f6fff;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      z-index: 100;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    /* LOVE NOTES POPUP */
+    .popup-note {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: #fff0f7;
+      padding: 35px 50px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      text-align: center;
+      font-size: 1.3rem;
+      transition: 0.4s;
+      z-index: 200;
+    }
+    .popup-note.show {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .popup-btn {
+      background: #ff5ca7;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 20px;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+    /* Dark mode text visibility fixes */
+  body.dark { color: #cc4993; }
+  body.dark .section { color: #cc4993; }
+  body.dark .section h2 { color: #cc4993; }
+  body.dark p, body.dark li { color: #cc4993; }
+.prev-btn, .next-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #ff6fa5;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 50;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .prev-btn { left: 10px; }
+    .next-btn { right: 10px; }
+    .slides { transition: transform 0.6s ease-in-out; }
+</style>
+</head>
+<body>
+
+  <!-- Floating hearts -->
+  <div class="floating-heart" style="left: 15%; animation-delay: 0s;">💗</div>
+  <div class="floating-heart" style="left: 40%; animation-delay: 2s;">💞</div>
+  <div class="floating-heart" style="left: 70%; animation-delay: 4s;">💘</div>
+
+  <!-- Watermark initials -->
+  <div class="watermark">HT</div>
+
+  <!-- Dark mode toggle -->
+  <div class="toggle-btn" onclick="toggleMode()">🌙 Mode</div>
+
+  <div class="header">
+    <h1>For My Baccha 💖</h1>
+    <p>A tiny piece of my heart… wrapped softly just for you</p>
+  </div>
+
+  <div class="section">
+    <div class="cute-icon">💗</div>
+    <h2>Click to Reveal Message</h2>
+    <div class="reveal-box" onclick="revealText()">Click here, my love 💞</div>
+    <div class="reveal-text" id="hiddenText">You are the softest part of my world, Baccha. Even in our worst moments… I choose you. Always. 💗</div>
+  </div>
+
+  <div class="section">
+    <div class="cute-icon">✨</div>
+    <h2>Photo Slider</h2>
+    <div class="slider">
+      <div class="slides" id="manualSlides">
+        <img src="./20251122_211119.jpg" class="1"/>
+        <img src="./20251122_211935.jpg" class="2"/>
+        <img src="./20251122_222612.jpg" class="3"/>
+        <img src="./20251123_200707.jpg" class="4"/>
+        <img src="./20251123_201443.jpg" class="5"/>
+      </div>
+      <button class="prev-btn" onclick="moveSlide(-1)">◀</button>
+      <button class="next-btn" onclick="moveSlide(1)">▶</button>
+    </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="cute-icon">💌</div>
+    <h2>Special Notes</h2>
+    <div class="popup-btn" style="text-align: center;" onclick="showNote()">Tap for a special note 💌</div>
+  </div>
+    <div class="popup-note" id="loveNote">
+        <p>Baccha… no matter how much we fight, how much we argue, or how messy things get around us… I will still choose you — today, tomorrow, always. ❤️‍🩹✨</p>
+        <p>Somewhere in all the chaos, we almost forgot what truly matters… <strong>US</strong>. Not the problems, not the opinions, not the misunderstandings — just you and me, the way we’ve always been. 💞</p>
+        <p>It’s never “you vs me,” Baccha… it’s <strong>Us vs the world</strong> — and that’s how it will always be. 🤝🌍❤️</p>
+        <p>Every situation, every hurdle, every tough day — we’ll face it <strong>together</strong>, hand in hand, heart with heart. You’re not alone in anything… you have me, completely. 💗✨</p>
+        <p>And my sweet sa pyara sa <strong>2.25 years ka baccha</strong>, my first lovely kid (My chaklii 🐦)… you’re still the softest and most precious part of my life. 👶❤️🌸</p>
+        <p>I love you. In every fight, every silence, every moment — I choose <strong>us</strong>. 💖</p>
+    </div>
+
+  <script>
+    function revealText() {
+      document.getElementById('hiddenText').style.display = 'block';
+    }
+
+    function toggleMode() {
+      document.body.classList.toggle('dark');
+    }
+
+    function showNote() {
+      document.getElementById('loveNote').classList.add('show');
+      setTimeout(()=>{
+        document.getElementById('loveNote').classList.remove('show');
+      }, 10000);
+    }
+  let currentSlide = 0;
+    function moveSlide(direction) {
+      const slides = document.getElementById('manualSlides');
+      const total = slides.children.length;
+      currentSlide += direction;
+      if (currentSlide < 0) currentSlide = total - 1;
+      if (currentSlide >= total) currentSlide = 0;
+      console.log(currentSlide)
+      slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }
+  </script>
+
+</body>
+</html>
